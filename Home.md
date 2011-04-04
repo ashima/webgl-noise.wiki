@@ -1,1 +1,3 @@
 Welcome to the webgl-noise wiki!
+
+There is a proper write-up coming in the form of a scientific paper about this, so please bear with us for the moment while we prepare the paper for review. While you are waiting for proper documentation, you can still download and use the functions. They require no setup or external data, just the GLSL source provided here, and they should work on any current OpenGL platform, including OpenGL 2.1, OpenGL 3.x and 4.x, OpenGL ES 2.x and WebGL 1.0. However, the current version of the cross-platform benchmark requires a desktop OS like Linux, Windows, MacOSX or some flavor of Unix, and the GLFW library.
