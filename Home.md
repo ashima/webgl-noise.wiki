@@ -8,14 +8,14 @@ There repository also contains C code for a cross-platform benchmark and a demo.
 
 The GLSL source files and the noise functions you will currently find here are:
 
-* noise2D.glsl - 2D simplex noise snoise(vec2 x). Very fast, very compact code.
+* **noise2D.glsl** - 2D simplex noise `float snoise(vec2 x)`. Very fast, very compact code.
 
-* noise3D.glsl - 3D simplex noise snoise(vec3 x). Fast, compact code.
+* **noise3D.glsl** - 3D simplex noise `float snoise(vec3 x)`. Fast, compact code.
 
-* noise4D.glsl - 4D simplex noise snoise(vec4 x). Reasonably fast, reasonably compact code.
+* **noise4D.glsl** - 4D simplex noise `float snoise(vec4 x)`. Reasonably fast, reasonably compact code.
 
-* classicnoise2D.glsl - 2D classic Perlin noise cnoise(vec2 x), and a periodic variant pnoise(vec2 x, vec2 period). Fast and compact code, but not quite as fast and compact as simplex noise.
+* **classicnoise2D.glsl** - 2D classic Perlin noise `float cnoise(vec2 x)`, and a periodic variant `float pnoise(vec2 x, vec2 period)`. Fast and compact code, but not quite as fast and compact as simplex noise.
 
-* classicnoise3D.glsl - 3D classic Perlin noise cnoise(vec3 x), and a periodic variant pnoise(vec3 x, vec3 period). Reasonably fast but not very compact code. Not quite as fast as 3D simplex noise.
+* **classicnoise3D.glsl** - 3D classic Perlin noise `float cnoise(vec3 x)`, and a periodic variant `float pnoise(vec3 x, vec3 period)`. Reasonably fast but not very compact code. Not quite as fast as 3D simplex noise.
 
-* classicnoise4D.glsl - 4D classic Perlin noise cnoise(vec4 x), and a periodic variant pnoise(vec4 x, vec4 period). Only about half as fast as 4D simplex noise, and rather bloated code, but still useful.
+* **classicnoise4D.glsl** - 4D classic Perlin noise `float cnoise(vec4 x)`, and a periodic variant `float pnoise(vec4 x, vec4 period)`. Only about half as fast as 4D simplex noise, and rather bloated code, but still useful.
