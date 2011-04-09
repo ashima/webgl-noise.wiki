@@ -16,7 +16,7 @@ The GLSL source files and the noise functions you will currently find here are:
 
 * **noise4D.glsl** - 4D simplex noise `float snoise(vec4 x)`. Reasonably fast, reasonably compact code.
 
-* **classicnoise2D.glsl** - 2D classic Perlin noise `float cnoise(vec2 x)`, and a periodic variant `float pnoise(vec2 x, vec2 period)`. Fast and compact code, but not quite as fast and compact as simplex noise.
+* **classicnoise2D.glsl** - 2D classic Perlin noise `float cnoise(vec2 x)`, and a periodic variant `float pnoise(vec2 x, vec2 period)`. Fast and compact code, only slightly slower than 2D simplex noise.
 
 * **classicnoise3D.glsl** - 3D classic Perlin noise `float cnoise(vec3 x)`, and a periodic variant `float pnoise(vec3 x, vec3 period)`. Reasonably fast but not very compact code. Not quite as fast as 3D simplex noise.
 
