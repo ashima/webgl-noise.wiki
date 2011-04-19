@@ -22,6 +22,10 @@ The GLSL source files and the noise functions you will currently find here are:
 
 * **classicnoise4D.glsl** - 4D classic Perlin noise `float cnoise(vec4 x)`, and a periodic variant `float pnoise(vec4 x, vec4 period)`. Only about half as fast as 4D simplex noise, and rather bloated code, but still useful.
 
+# N-D return types
+
+All the functions above return a single float. For the equivalents of `noise2()`, `noise3()`and `noise4()`, you need to call these noise function several times with different constant offsets for the arguments, e.g. `vec3(snoise(P), snoise(P+17.0), snoise(P-43.0))`. People have different opinions on whether these offsets should match the spacing of the zeroes of the noise functions, so we have left that for you to decide for yourself. For most applications, the exact offsets don't really matter as long as they are not too small.
+
 # Other noise implementations
 
 The motivation for these functions not using any textures is ease of use, self-sufficiency and scalability for massively parallel execution. Noise is seldom used by itself, and these functions can make use of the often untapped ALU resources when run concurrently with traditional texture-intensive real time rendering tasks. However, if you are generating noise by itself and using a lot of it, the texture-intensive noise implementations this work was based on are still up to twice as fast on current generation desktop GPU hardware with lots of texture units and smart texture caching. You can find the original release of the old noise code on [[http://www.itn.liu.se/~stegu/simplexnoise/GLSL-noise.zip]] (Windows binary, Windows-dependent source code). A newly written cross platform benchmark comparing it to this new version is on [[http://www.itn.liu.se/~stegu/simplexnoise/GLSL-noise-vs-noise.zip]]. For the convenience of Windows users, a version with a precompiled Windows binary is in [[http://www.itn.liu.se/~stegu/simplexnoise/GLSL-noise-vs-noise-Win32.zip]].
