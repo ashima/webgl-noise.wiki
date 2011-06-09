@@ -29,3 +29,12 @@ All the functions above return a single float. For the equivalents of `noise2()`
 # Other noise implementations
 
 The motivation for these functions not using any textures is ease of use, self-sufficiency and scalability for massively parallel execution. Noise is seldom used by itself, and these functions can make use of the often untapped ALU resources when run concurrently with traditional texture-intensive real time rendering tasks. However, if you are generating noise by itself and using a lot of it, the texture-intensive noise implementations this work was based on are still up to twice as fast on current generation desktop GPU hardware with lots of texture units and smart texture caching. You can find the original release of the old noise code on [[http://www.itn.liu.se/~stegu/simplexnoise/GLSL-noise.zip]] (Windows binary, Windows-dependent source code). A newly written cross platform benchmark comparing it to this new version is on [[http://www.itn.liu.se/~stegu/simplexnoise/GLSL-noise-vs-noise.zip]]. For the convenience of Windows users, a version with a precompiled Windows binary is in [[http://www.itn.liu.se/~stegu/simplexnoise/GLSL-noise-vs-noise-Win32.zip]].
+
+# Cellular (Worley) noise in GLSL
+
+A GLSL 1.20 compatible implementation of cellular noise ("Worley noise") is available on [[http://www.itn.liu.se/~stegu/GLSL-cellular/]]. It is a straightforward but non-trivial implementation of previous ideas from software procedural shading, using the ideas for pseudo-random permutation from the computational Perlin noise presented in this repository.
+
+# Flow noise
+
+A GLSL 1.20 compatible re-implementation of "flow noise", as presented by Perlin and Neyret, is available as part of this demo: [[http://www.itn.liu.se/~stegu/gpunoise/]]. It is undocumented, but the example and the original Siggraph publication below should be enough to use it:
+[[http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.141.5266&rep=rep1&type=pdf]] 
