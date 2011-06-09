@@ -24,7 +24,7 @@ The GLSL source files and the noise functions you will currently find here are:
 
 ## N-D return types
 
-All the functions above return a single float. For the equivalents of `noise2()`, `noise3()`and `noise4()`, you need to call these noise function several times with different constant offsets for the arguments, e.g. `vec3(snoise(P), snoise(P+17.0), snoise(P-43.0))`. People have different opinions on whether these offsets should match the spacing of the zeroes of the noise functions, so we have left that for you to decide for yourself. For most applications, the exact offsets don't really matter as long as they are not too small.
+All the functions above return a single float. For the equivalents of `noise2()`, `noise3()`and `noise4()`, you need to call these noise functions several times with different constant offsets for the arguments, e.g. `vec3(snoise(P), snoise(P+17.0), snoise(P-43.0))`. People have different opinions on whether these offsets should match the spacing of the zeroes of the noise functions, so we have left that for you to decide for yourself. For most applications, the exact offsets don't really matter as long as they are not too small.
 
 # Other noise implementations
 
