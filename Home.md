@@ -37,4 +37,10 @@ A GLSL 1.20 compatible implementation of cellular noise ("Worley noise") is avai
 # Flow noise
 
 A GLSL 1.20 compatible re-implementation of "flow noise", as presented by Perlin and Neyret, is available as part of this demo: [[http://www.itn.liu.se/~stegu/gpunoise/]]. It is undocumented, but the example and the original Siggraph publication below should be enough to use it:
-[[http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.141.5266&rep=rep1&type=pdf]] 
+[[http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.141.5266&rep=rep1&type=pdf]]
+
+# WebGL Applications and Demonstrations
+
+* **[Ooman](http://ashimagames.com/)** - Simplex noise is used for milestone platforms and 15-puzzle tiles
+
+Do you have a WebGL application or demonstration that uses this noise library? Let us know and we will add it to this list.
