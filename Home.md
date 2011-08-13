@@ -2,7 +2,7 @@
 
 This repository contains GLSL source code for Perlin noise in 2D, 3D and 4D, both the modern simplex versions and the classic versions, including periodic noise similar to the `pnoise()` function in RenderMan SL. The functions have very good performance and no dependencies on external data. The code is open source, licensed under the terms of the OSI-approved and very permissive MIT license. For licensing details, please refer to the LICENSE file in the repository.
 
-We have submitted a scientific paper about this to a peer review journal, so please bear with us for not explaining every detail while the paper is in review. However, while you are waiting for proper documentation, you can still download and use the functions. They require no setup or external data, just the GLSL source provided here, and they should work on any current OpenGL platform, including OpenGL 2.1, OpenGL 3.x and 4.x, OpenGL ES 2.x and WebGL 1.0. They will also work in vertex shaders environments where texture lookup is still not available.
+A scientific paper about this has been accepted for publication in JGT, (Journal of Graphics, GPU and Game Tools), and hopefully it will appear in print during 2011. The source code has been available online here on Github for some time, and you can use the functions now. They require no setup or external data, just the GLSL source provided here, and they should work on any current OpenGL platform, including OpenGL 2.1, OpenGL 3.x and 4.x, OpenGL ES 2.x and WebGL 1.0. They will also work in vertex shaders environments where texture lookup is still not available.
 
 _NOTE: You do not need a super fast GPU to use these functions. They are useful even on low end hardware, old hardware and embedded OpenGL ES hardware with low performance._
 
@@ -24,7 +24,7 @@ The GLSL source files and the noise functions you will currently find here are:
 
 ## N-D return types
 
-All the functions above return a single float. For the equivalents of `noise2()`, `noise3()`and `noise4()`, you need to call these noise functions several times with different constant offsets for the arguments, e.g. `vec3(snoise(P), snoise(P+17.0), snoise(P-43.0))`. People have different opinions on whether these offsets should match the spacing of the zeroes of the noise functions, so we have left that for you to decide for yourself. For most applications, the exact offsets don't really matter as long as they are not too small.
+All the functions above return a single float. For the equivalents of `noise2()`, `noise3()`and `noise4()`, you need to call these noise functions several times with different constant offsets for the arguments, e.g. `vec3(snoise(P), snoise(P+17.0), snoise(P-43.0))`. People have different opinions on whether these offsets should be integers to match the spacing of the zeroes of the noise functions, so we have left that for you to decide for yourself. For most applications, the exact offsets don't really matter as long as they are not too small or too close to the noise lattice period (289 in our implementation).
 
 # Other noise implementations
 
