@@ -44,5 +44,6 @@ A GLSL 1.20 compatible re-implementation of "flow noise", as presented by Perlin
 # WebGL Applications and Demonstrations
 
 * **[Ooman](http://ashimagames.com/)** - Simplex noise is used for milestone platforms and 15-puzzle tiles
+* Altered Qualia's [Noise](http://alteredqualia.com/three/examples/webgl_shader_flesh.html) [Shader](http://alteredqualia.com/three/examples/webgl_shader_slime.html) [Demonstration](http://alteredqualia.com/three/examples/webgl_shader_copper.html) [Pages](http://alteredqualia.com/three/examples/webgl_shader_mercury.html) 
 
 Do you have a WebGL application or demonstration that uses this noise library? Let us know and we will add it to this list.
