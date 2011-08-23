@@ -44,8 +44,8 @@ A GLSL 1.20 compatible re-implementation of "flow noise", as presented by Perlin
 # WebGL Applications and Demonstrations
 
 * **[Ooman](http://ashimagames.com/)** - Simplex noise is used for milestone platforms and 15-puzzle tiles
-* Altered Qualia's [Noise](http://alteredqualia.com/three/examples/webgl_shader_flesh.html) [Shader](http://alteredqualia.com/three/examples/webgl_shader_slime.html) [Demonstration](http://alteredqualia.com/three/examples/webgl_shader_copper.html) [Pages](http://alteredqualia.com/three/examples/webgl_shader_mercury.html) 
+* **[Altered Qualia](http://alteredqualia.com/)**'s [Noise](http://alteredqualia.com/three/examples/webgl_shader_flesh.html) [Shader](http://alteredqualia.com/three/examples/webgl_shader_slime.html) [Demonstration](http://alteredqualia.com/three/examples/webgl_shader_copper.html) [Pages](http://alteredqualia.com/three/examples/webgl_shader_mercury.html) 
 * Miaumiau Labs' [Curl Noise + Volume Shadow particles demonstration](http://www.miaumiau.cat/2011/08/curl-noise-volume-shadow-particles/)
-* **[Jax WebGL Framework](http://blog.jaxgl.com/what-is-jax/)'s standard noise fallback as seen in their [meadow demo](http://sinisterchipmunk.github.com/meadow.html) and [material demo](http://sinisterchipmunk.github.com/materials.html) on machines where their standard texture lookup method fails
+* **[Jax WebGL Framework](http://blog.jaxgl.com/what-is-jax/)**'s standard noise fallback as seen in their [meadow demo](http://sinisterchipmunk.github.com/meadow.html) and [material demo](http://sinisterchipmunk.github.com/materials.html) on machines where their standard texture lookup method fails
 
 Do you have a WebGL application or demonstration that uses this noise library? Let us know and we will add it to this list.
