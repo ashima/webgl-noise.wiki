@@ -2,7 +2,7 @@
 
 This repository contains GLSL source code for Perlin noise in 2D, 3D and 4D, both the modern simplex versions and the classic versions, including periodic noise similar to the `pnoise()` function in RenderMan SL. The functions have very good performance and no dependencies on external data. The code is open source, licensed under the terms of the OSI-approved and very permissive MIT license. For licensing details, please refer to the LICENSE file in the repository.
 
-A scientific paper about this has been accepted for publication in JGT, (Journal of Graphics Tools), and it will finally appear in print in June 2012. Until then, you are welcome to read our preprint on [[http://www.itn.liu.se/~stegu/jgt2012/]].
+A scientific paper about this was accepted for publication in JGT, (Journal of Graphics Tools), and after a long delay it finally appeared in print in June 2012. You are also welcome to read our preprint on [[http://www.itn.liu.se/~stegu/jgt2012/]].
 
 The source code has been available online here on Github for some time, and you can of course use the functions without reading any part of the article. They require no setup or external data, just the GLSL source provided here, and they should work on any current OpenGL platform, including OpenGL 2.1, OpenGL 3.x and 4.x, OpenGL ES 2.x and WebGL 1.0. They will also work in limited vertex shader environments where texture lookup is not available.
 
