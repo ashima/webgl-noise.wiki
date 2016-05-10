@@ -10,7 +10,7 @@ The source code has been available online here on Github for some time, and you 
 
 The repository also contains C code for a cross-platform benchmark and a demo. To compile and run these programs, you need a desktop OS like Linux, Windows, MacOSX or some flavor of Unix with OpenGL support, and the GLFW library ([[http://glfw.sourceforge.net]]). Makefiles are provided for Linux, Windows and MacOS X.
 
-The GLSL source files and the noise functions you will currently find here are:
+The GLSL source files and the noise functions that were originally published here were:
 
 * **noise2D.glsl** - 2D simplex noise `float snoise(vec2 x)`. Very fast, very compact code.
 
@@ -29,7 +29,7 @@ All the noise functions return values in the range -1 to 1, with a more or less 
 
 ## N-D return types
 
-All the functions above return a single float. For the equivalents of `noise2()`, `noise3()`and `noise4()`, you need to call these noise functions several times with different constant offsets for the arguments, e.g. `vec3(snoise(P), snoise(P+17.0), snoise(P-43.0))`. People have different opinions on whether these offsets should be integers for the classic noise functions to match the spacing of the zeroes, so we have left that for you to decide for yourself. For most applications, the exact offsets don't really matter as long as they are not too small or too close to the noise lattice period (289 in our implementation).
+All classic and simplex noise functions above return a single float. For the equivalents of `noise2()`, `noise3()`and `noise4()`, you need to call these noise functions several times with different constant offsets for the arguments, e.g. `vec3(snoise(P), snoise(P+17.0), snoise(P-43.0))`. People have different opinions on whether these offsets should be integers for the classic noise functions to match the spacing of the zeroes, so we have left that for you to decide for yourself. For most applications, the exact offsets don't really matter as long as they are not too small or too close to the noise lattice period (289 in our implementation).
 
 # Other noise implementations
 
@@ -37,11 +37,29 @@ The motivation for these functions not using any textures is ease of use, self-s
 
 # Cellular (Worley) noise in GLSL
 
-A GLSL 1.20 compatible implementation of cellular noise ("Worley noise") is available on [[http://www.itn.liu.se/~stegu/GLSL-cellular/]]. It is a straightforward but non-trivial implementation of previous ideas from software procedural shading, using the ideas for pseudo-random permutation from the computational Perlin noise presented in this repository and with some optional shortcuts for situations where speed is more important than accuracy.
+A few GLSL 1.20 compatible implementations of cellular noise ("Worley noise") are available in this repository, and also on [[http://www.itn.liu.se/~stegu/GLSL-cellular/]]. It is a straightforward but non-trivial implementation of previous ideas from software procedural shading, using the ideas for pseudo-random permutation from the computational Perlin noise originally presented here, with some optional shortcuts for situations where speed is more important than accuracy.
+
+# Tiling simplex noise with analytic derivatives and rotating gradients
+
+In May 2016, another newly written variation on 2-D simplex noise was uploaded here, with eight separate but similar functions:
+
+* **psrdnoise2D.glsl**
+`vec3  psrdnoise(vec2 pos, vec2 per, float rot)`
+`vec3  psdnoise(vec2 pos, vec2 per)`
+`float psrnoise(vec2 pos, vec2 per, float rot)`
+`float psnoise(vec2 pos, vec2 per)`
+`vec3  srdnoise(vec2 pos, float rot)`
+`vec3  sdnoise(vec2 pos)`
+`float srnoise(vec2 pos, float rot)`
+`float snoise(vec2 pos)`
+
+This version has a different, slightly stretched simplex grid which permits tiling in x and y, similarly to the periodic versions of classic noise. These functions also compute an analytical derivative of the noise function, which is useful for creating bump maps and normal maps, for texture domain distortion, and for flow noise and curl noise. The rotating gradients are a component of flow noise, as presented by Perlin and Neyret. For details, have a look at the source code. The comments should contain what you need to use these functions.
 
 # Flow noise
 
-A GLSL 1.20 compatible re-implementation of "flow noise", as presented by Perlin and Neyret, is available as part of this demo: [[http://www.itn.liu.se/~stegu/gpunoise/]]. It is undocumented, but the example and the original Siggraph publication below should be enough to use it:
+"Flow noise" is a neat trick for 2-D noise, where you rotate the gradients at the grid points and displace later terms in a fractal sum by the accumulated gradients of previous terms. It's a cheat with no strong connection to physics, but it can create a visual impression of turbulent flow. The functions in "psrdnoise" can be used to create flow noise.
+
+Another, earlier GLSL 1.20 compatible implementation of "flow noise" is available as part of this demo: [[http://www.itn.liu.se/~stegu/gpunoise/]]. It is undocumented, but the example and the original Siggraph publication below should be enough to use it:
 [[http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.141.5266&rep=rep1&type=pdf]]
 
 # Demos and Applications of webgl-noise
