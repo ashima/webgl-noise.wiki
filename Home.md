@@ -33,7 +33,7 @@ All classic and simplex noise functions above return a single float. For the equ
 
 # Other noise implementations
 
-The motivation for these functions not using any textures is ease of use, self-sufficiency and scalability for massively parallel execution. Noise is seldom used by itself, and these functions can make use of the often untapped ALU resources when run concurrently with traditional texture-intensive real time rendering tasks. However, if you are generating noise by itself and using a lot of it, the texture-intensive noise implementations this work was based on are still up to twice as fast on current generation desktop GPU hardware with lots of texture units and smart texture caching. You can find the original release of the old noise code on [[http://www.itn.liu.se/~stegu/simplexnoise/GLSL-noise.zip]] (Windows binary, Windows-dependent source code). A newly written cross platform benchmark comparing it to this new version is on [[http://www.itn.liu.se/~stegu/simplexnoise/GLSL-noise-vs-noise.zip]]. For the convenience of Windows users, a version with a precompiled Windows binary is in [[http://www.itn.liu.se/~stegu/simplexnoise/GLSL-noise-vs-noise-Win32.zip]].
+The motivation for these functions not using any textures is ease of use, self-sufficiency and scalability for massively parallel execution. Noise is seldom used by itself, and these functions can make use of the often untapped ALU resources when run concurrently with traditional texture-intensive real time rendering tasks. However, if you are generating noise by itself and using a lot of it, the texture-intensive noise implementations this work was based on are still up to twice as fast on current generation desktop GPU hardware with lots of texture units and smart texture caching. You can find the original release of the old noise code on [[http://www.itn.liu.se/~stegu/simplexnoise/GLSL-noise.zip]] (Windows binary, Windows-dependent source code). A cross platform benchmark comparing it to this new version is on [[http://www.itn.liu.se/~stegu/simplexnoise/GLSL-noise-vs-noise.zip]]. For the convenience of Windows users, a version with a precompiled Windows binary is in [[http://www.itn.liu.se/~stegu/simplexnoise/GLSL-noise-vs-noise-Win32.zip]].
 
 # Cellular (Worley) noise in GLSL
 
@@ -44,22 +44,30 @@ A few GLSL 1.20 compatible implementations of cellular noise ("Worley noise") ar
 In May 2016, another newly written variation on 2-D simplex noise was uploaded here, with eight separate but similar functions:
 
 * **psrdnoise2D.glsl**
+
 `vec3  psrdnoise(vec2 pos, vec2 per, float rot)`
+
 `vec3  psdnoise(vec2 pos, vec2 per)`
+
 `float psrnoise(vec2 pos, vec2 per, float rot)`
+
 `float psnoise(vec2 pos, vec2 per)`
+
 `vec3  srdnoise(vec2 pos, float rot)`
+
 `vec3  sdnoise(vec2 pos)`
+
 `float srnoise(vec2 pos, float rot)`
+
 `float snoise(vec2 pos)`
 
-This version has a different, slightly stretched simplex grid which permits tiling in x and y, similarly to the periodic versions of classic noise. These functions also compute an analytical derivative of the noise function, which is useful for creating bump maps and normal maps, for texture domain distortion, and for flow noise and curl noise. The rotating gradients are a component of flow noise, as presented by Perlin and Neyret. For details, have a look at the source code. The comments should contain what you need to use these functions.
+This version has a different, slightly stretched simplex grid which permits tiling in x and y, similarly to the periodic versions of classic noise. These functions also compute an analytical derivative of the noise function, which is useful for creating bump maps and normal maps, for texture domain distortion, and for tricks like "flow noise" and "curl noise". The animated rotation of the underlying gradients is a component of flow noise, as presented by Perlin and Neyret. For details, have a look at the source code. The comments should contain what you need to use these functions.
 
 # Flow noise
 
 "Flow noise" is a neat trick for 2-D noise, where you rotate the gradients at the grid points and displace later terms in a fractal sum by the accumulated gradients of previous terms. It's a cheat with no strong connection to physics, but it can create a visual impression of turbulent flow. The functions in "psrdnoise" can be used to create flow noise.
 
-Another, earlier GLSL 1.20 compatible implementation of "flow noise" is available as part of this demo: [[http://www.itn.liu.se/~stegu/gpunoise/]]. It is undocumented, but the example and the original Siggraph publication below should be enough to use it:
+Another, earlier GLSL 1.20 compatible implementation of "flow noise" is available as part of this demo: [[http://www.itn.liu.se/~stegu/gpunoise/]]. It's undocumented, but the example and the original Siggraph publication below should be enough to use it:
 [[http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.141.5266&rep=rep1&type=pdf]]
 
 # Demos and Applications of webgl-noise
