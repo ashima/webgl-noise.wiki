@@ -24,7 +24,7 @@ The GLSL source files and the noise functions that were originally published her
 
 * **classicnoise4D.glsl** - 4D classic Perlin noise `float cnoise(vec4 x)`, and a periodic variant `float pnoise(vec4 x, vec4 period)`. Only about half as fast as 4D simplex noise, and rather bloated code, but still useful.
 
-The versions here are further optimized compared to the versions in the published JGT paper. Not by a lot, but they are somewhat faster still.
+The versions here are further optimized compared to the versions in the published JGT paper. Not by a lot, but they are somewhat faster still. Many of the hand-tweaked optimizations are now (2021) moot on recent GPUs with modern GLSL compilers, but low-end platforms can still benefit from them.
 
 All the noise functions return values in the range -1 to 1, with a more or less bell-shaped distribution around a zero mean.
 
